@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSchedule — Notification Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#080c14;color:#e2e8f0;min-height:100vh;padding:40px 20px 80px}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 50% at 20% 10%,rgba(99,102,241,.15) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 90%,rgba(0,201,167,.08) 0%,transparent 60%)}
+.hdr{text-align:center;margin-bottom:44px}
+.logo{font-size:11px;letter-spacing:3px;color:#6366f1;text-transform:uppercase;margin-bottom:10px;font-weight:700}
+h1{font-size:clamp(24px,5vw,36px);font-weight:800}
+h1 em{color:#25D366;font-style:normal}
+.sub{color:#64748b;margin-top:8px;font-size:14px}
+.wrap{max-width:820px;margin:0 auto;display:grid;gap:24px}
+.card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:28px 30px;backdrop-filter:blur(10px)}
+.card-hd{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ic-wa{background:rgba(37,211,102,.18)}
+.ic-g{background:rgba(234,67,53,.18)}
+.ct{font-size:18px;font-weight:800}
+.cs{font-size:12px;color:#64748b;margin-top:2px}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.sn{width:34px;height:34px;border-radius:50%;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#818cf8;flex-shrink:0}
+.sc{line-height:1.7;font-size:13.5px;color:#cbd5e1;padding-top:5px}
+.sc strong{color:#e2e8f0}
+.sc code{font-family:'JetBrains Mono',monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:5px;font-size:12px;color:#a5f3fc;border:1px solid rgba(255,255,255,.07)}
+.sc a{color:#818cf8}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:11px 22px;border-radius:50px;text-decoration:none;font-weight:700;font-size:13px;margin-top:10px;box-shadow:0 4px 18px rgba(37,211,102,.3);transition:all .2s}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.4)}
+.btn-g{background:#ea4335;box-shadow:0 4px 18px rgba(234,67,53,.3)}
+.btn-g:hover{box-shadow:0 8px 24px rgba(234,67,53,.4)}
+.cfg{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:22px;margin-top:20px}
+.cfg h3{font-size:14px;font-weight:700;margin-bottom:16px}
+.row{margin-bottom:14px}
+.lbl{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.inp{width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e2e8f0;font-size:13px;font-family:'JetBrains Mono',monospace;outline:none;transition:border .2s}
+.inp:focus{border-color:#6366f1}
+.inp::placeholder{color:#475569}
+.save{padding:11px 26px;border-radius:50px;border:none;cursor:pointer;font-weight:700;font-size:13.5px;font-family:'Inter',sans-serif;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 18px rgba(99,102,241,.35);transition:all .2s;margin-top:4px}
+.save:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(99,102,241,.45)}
+.save:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.ok{color:#4ade80;font-size:13px;margin-top:10px;display:none}
+.err{color:#f87171;font-size:13px;margin-top:10px;display:none}
+.tip{background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.2);border-radius:10px;padding:13px 15px;font-size:13px;color:#fcd34d;margin-top:14px}
+.tip strong{color:#fbbf24}
+.sand{background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.2);border-radius:10px;padding:14px 16px;font-size:13px;color:#4ade80;margin-top:10px;line-height:1.7}
+.nav-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.lnk{flex:1;min-width:160px;padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;text-decoration:none;color:#94a3b8;font-size:13px;transition:all .2s;display:flex;align-items:center;gap:7px}
+.lnk:hover{border-color:rgba(255,255,255,.14);color:#e2e8f0;background:rgba(255,255,255,.06)}
+.test-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ti{flex:1;min-width:160px;padding:9px 13px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e2e8f0;font-size:13px;outline:none}
+.tb{padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:700;font-size:13px;font-family:'Inter',sans-serif;background:rgba(99,102,241,.18);color:#818cf8;border:1px solid rgba(99,102,241,.3);transition:all .2s;white-space:nowrap}
+.tb:hover{background:rgba(99,102,241,.3)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">● EduSchedule</div>
+  <h1>Auto <em>WhatsApp</em> + Gmail Setup</h1>
+  <p class="sub">Configure once — notifications send automatically forever</p>
+</div>
+
+<div class="wrap">
+
+  <!-- TWILIO WHATSAPP -->
+  <div class="card">
+    <div class="card-hd">
+      <div class="ic ic-wa">📲</div>
+      <div>
+        <div class="ct">WhatsApp — Twilio Setup</div>
+        <div class="cs">Free · Trusted by millions · Works in India · 5 min setup</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="sn">1</div>
+        <div class="sc">
+          <strong>Create a free Twilio account</strong> — no credit card needed<br>
+          <a class="btn-wa" href="https://www.twilio.com/try-twilio" target="_blank">🔗 Sign up at Twilio (Free)</a>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">2</div>
+        <div class="sc">
+          After signup, go to:<br>
+          <strong>Console → Messaging → Try it out → Send a WhatsApp message</strong><br>
+          Or directly: <a href="https://console.twilio.com/us1/develop/sms/try-it-out/whatsapp-learn" target="_blank">console.twilio.com → WhatsApp Sandbox</a>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">3</div>
+        <div class="sc">
+          Twilio gives you a <strong>sandbox number</strong> (usually <code>+1 415 523 8886</code>) and a <strong>join code</strong> (like <code>join bright-parrot</code>).<br><br>
+          <div class="sand">
+            📲 <strong>On the teacher's phone (+91 87662 21037):</strong><br>
+            Open WhatsApp → message <code>+1 415 523 8886</code> → send the join code<br><br>
+            📲 <strong>On the student's phone (+91 91547 17069):</strong><br>
+            Same — message <code>+1 415 523 8886</code> → send the join code
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">4</div>
+        <div class="sc">
+          From Twilio Console, copy your <strong>Account SID</strong> and <strong>Auth Token</strong><br>
+          Paste them below and click Save 👇
+        </div>
+      </div>
+    </div>
+
+    <div class="cfg">
+      <h3>⚙️ Twilio Configuration</h3>
+      <div class="row">
+        <div class="lbl">Twilio Account SID (starts with AC...)</div>
+        <input class="inp" id="tw-sid" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+      </div>
+      <div class="row">
+        <div class="lbl">Twilio Auth Token</div>
+        <input class="inp" id="tw-token" type="password" placeholder="your_auth_token_here">
+      </div>
+      <div class="row">
+        <div class="lbl">Twilio WhatsApp Sandbox Number (default: +14155238886)</div>
+        <input class="inp" id="tw-from" placeholder="+14155238886" value="+14155238886">
+      </div>
+      <button class="save" id="save-tw-btn" onclick="saveTwilio()">💾 Save WhatsApp Config</button>
+      <div class="ok" id="tw-ok">✅ Twilio configured! WhatsApp notifications are now automatic.</div>
+      <div class="err" id="tw-err"></div>
+    </div>
+
+    <div class="tip" style="margin-top:16px;">
+      <strong>✅ Test it:</strong> After saving and joining the sandbox, book a slot as a student — WhatsApp message goes to the teacher's phone instantly!
+    </div>
+  </div>
+
+  <!-- GMAIL -->
+  <div class="card">
+    <div class="card-hd">
+      <div class="ic ic-g">📧</div>
+      <div>
+        <div class="ct">Gmail — Auto Email Setup</div>
+        <div class="cs">Sends from ramanjaneyaalavala@gmail.com automatically</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="sn">1</div>
+        <div class="sc">
+          Log in to Gmail with <code>ramanjaneyaalavala@gmail.com</code><br>
+          Go to <a href="https://myaccount.google.com/security" target="_blank">myaccount.google.com/security</a> → enable <strong>2-Step Verification</strong>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">2</div>
+        <div class="sc">
+          Go to App Passwords → App: <em>Mail</em> → Device: <em>Windows Computer</em> → Generate<br>
+          <a class="btn-wa btn-g" href="https://myaccount.google.com/apppasswords" target="_blank">📧 Generate App Password</a>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">3</div>
+        <div class="sc">Copy the <strong>16-character password</strong> and paste below:</div>
+      </div>
+    </div>
+
+    <div class="cfg">
+      <h3>⚙️ Gmail Configuration</h3>
+      <div class="row">
+        <div class="lbl">Gmail App Password (16 chars, no spaces)</div>
+        <input class="inp" id="gmail-pass" type="password" placeholder="xxxx xxxx xxxx xxxx">
+      </div>
+      <button class="save" id="save-g-btn" onclick="saveGmail()">💾 Save Gmail Config</button>
+      <div class="ok" id="g-ok">✅ Gmail configured! Email notifications are now automatic.</div>
+      <div class="err" id="g-err"></div>
+    </div>
+
+    <!-- Test -->
+    <div style="margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);">
+      <div style="font-weight:700;font-size:13px;margin-bottom:12px;">🧪 Send Test Email</div>
+      <div class="test-row">
+        <input class="ti" id="test-email" placeholder="Enter email to test" value="ramanjaneyaalavala@gmail.com">
+        <button class="tb" onclick="testEmail()">📧 Send Test</button>
+      </div>
+      <div class="ok" id="te-ok"></div>
+      <div class="err" id="te-err"></div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <a class="lnk" href="http://localhost:8000/index.html" target="_blank">🚀 EduSchedule App</a>
+    <a class="lnk" href="http://localhost:8000/credentials.html" target="_blank">🔑 Credentials</a>
+    <a class="lnk" href="https://console.twilio.com" target="_blank">📲 Twilio Console</a>
+    <a class="lnk" href="https://myaccount.google.com/apppasswords" target="_blank">🔐 Gmail App Passwords</a>
+  </div>
+</div>
+
+<script>
+async function post(url, data) {
+  const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+  return r.json();
+}
+
+async function saveTwilio() {
+  const sid   = document.getElementById('tw-sid').value.trim();
+  const token = document.getElementById('tw-token').value.trim();
+  const from  = document.getElementById('tw-from').value.trim() || '+14155238886';
+  const ok    = document.getElementById('tw-ok');
+  const err   = document.getElementById('tw-err');
+  ok.style.display = err.style.display = 'none';
+  if (!sid || !token) { err.textContent='Enter Account SID and Auth Token'; err.style.display=''; return; }
+  const btn = document.getElementById('save-tw-btn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const res = await post('/api/notif-setup', { twilio_sid: sid, twilio_token: token, twilio_from: 'whatsapp:'+from.replace('whatsapp:','') });
+    if (res.ok) { ok.style.display=''; }
+    else { err.textContent = res.error||'Failed'; err.style.display=''; }
+  } catch(e) { err.textContent='Error: '+e.message; err.style.display=''; }
+  btn.disabled = false; btn.textContent = '💾 Save WhatsApp Config';
+}
+
+async function saveGmail() {
+  const pass = document.getElementById('gmail-pass').value.replace(/\s/g,'');
+  const ok   = document.getElementById('g-ok');
+  const err  = document.getElementById('g-err');
+  ok.style.display = err.style.display = 'none';
+  if (!pass) { err.textContent='Enter the App Password'; err.style.display=''; return; }
+  const btn = document.getElementById('save-g-btn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const res = await post('/api/notif-setup', { smtp_pass: pass });
+    if (res.ok) { ok.style.display=''; }
+    else { err.textContent=res.error||'Failed'; err.style.display=''; }
+  } catch(e) { err.textContent='Error: '+e.message; err.style.display=''; }
+  btn.disabled = false; btn.textContent = '💾 Save Gmail Config';
+}
+
+async function testEmail() {
+  const email = document.getElementById('test-email').value.trim();
+  const ok    = document.getElementById('te-ok');
+  const err   = document.getElementById('te-err');
+  ok.style.display = err.style.display = 'none';
+  if (!email) { err.textContent='Enter email'; err.style.display=''; return; }
+  try {
+    const res = await post('/api/test-email', { email });
+    if (res.ok) { ok.textContent='✅ Test email sent! Check inbox.'; ok.style.display=''; }
+    else { err.textContent=res.error||'Failed — check Gmail App Password'; err.style.display=''; }
+  } catch(e) { err.textContent='Error: '+e.message; err.style.display=''; }
+}
+</script>
+</body>
+</html>

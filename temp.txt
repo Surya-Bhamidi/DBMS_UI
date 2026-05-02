@@ -1,0 +1,181 @@
+6: <meta name="viewport" content="width=device-width, initial-scale=1.0">
+64: ::-webkit-scrollbar {
+65: width: 5px;
+69: ::-webkit-scrollbar-track {
+73: ::-webkit-scrollbar-thumb {
+104: .l-bar {
+105: width: 180px;
+115: width: 0%;
+122: width: 0%
+126: width: 80%
+130: width: 100%
+169: width: 6px;
+244: /* ── SIDEBAR ── */
+245: .sidebar {
+246: width: 220px;
+260: .sidebar-label {
+270: .sidebar-label:first-child {
+289: width: 100%;
+304: width: 18px;
+324: max-width: calc(100vw - 220px);
+474: width: fit-content;
+525: width: 100%;
+677: width: 100%;
+727: transition: width 0.5s ease;
+767: min-width: 52px;
+782: min-width: 0;
+798: .slot-bar {
+805: .slot-bar-lbl {
+827: min-width: 700px;
+919: width: 10px;
+926: width: 38px;
+959: min-width: 0;
+1002: width: 100%;
+1003: max-width: 500px;
+1121: min-width: 280px;
+1122: max-width: 360px;
+1141: animation: tBar 4s linear forwards;
+1164: @keyframes tBar {
+1166: width: 100%;
+1170: width: 0%;
+1253: width: 20px;
+1378: width: 22px;
+1382: .sidebar-overlay {
+1393: .sidebar-overlay.show {
+1399: @media (max-width: 1024px) {
+1409: @media (max-width: 768px) {
+1414: .sidebar {
+1419: width: 250px;
+1427: .sidebar.open {
+1432: max-width: 100vw;
+1462: min-width: 500px;
+1470: max-width: 95vw;
+1475: @media (max-width: 480px) {
+1510: .slice-chip:not(.booked):hover {
+1521: .slice-chip.booked {
+1529: [data-theme="dark"] .slice-chip.booked {
+1541: <div class="l-bar">
+1551: <div class="card" style="width:100%; max-width:400px; padding:36px; z-index:100;">
+1554: <div class="logo-dot" style="width:8px; height:8px;"></div>
+1577: <button class="btn btn-ink" style="width:100%; justify-content:center;" id="btn-login" onclick="doLogin()">Log
+1594: <button class="btn btn-amber" style="width:100%; justify-content:center;" onclick="doSetup()" id="btn-setup">Set
+1607: <button class="menu-btn" id="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+1608: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+1629: <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+1630: <!-- ── SIDEBAR ── -->
+1631: <aside class="sidebar" id="sidebar">
+1633: <div class="sidebar-label">Faculty</div>
+1642: <div class="sidebar-label">Student</div>
+1649: <div class="sidebar-label">Admin</div>
+1653: <div class="sidebar-label">Reports</div>
+1685: <div class="stat-hint">Capacity used</div>
+1705: <select id="filter-fac" style="width:auto;padding:7px 12px;font-size:12px;" onchange="loadSlots()">
+1723: <select id="filter-status" style="width:auto;padding:7px 12px;font-size:12px;" onchange="loadBookings()">
+1760: <div class="card" style="max-width:520px;">
+1780: <label>Capacity</label>
+1799: <input type="file" id="as-timetable-img" accept="image/*" style="font-size:13px; margin-bottom:12px; width:100%; padding:8px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r);">
+1800: <button class="btn btn-ghost" onclick="extractSlotsFromImage()" id="btn-extract-slots" style="width:100%; justify-content:center; border:1px solid var(--amber); color:var(--amber); background:var(--surface);"><span style="font-size:16px;">✨</span> Extract & Create Slots</button>
+1814: <select id="stu-selector" style="width:auto;padding:8px 14px;font-size:13px;" onchange="onStudentSelect()">
+1817: <select id="stu-day-filter" style="width:auto;padding:8px 14px;font-size:13px;"
+1826: <select id="stu-dept-filter" style="width:auto;padding:8px 14px;font-size:13px;"
+1830: <select id="stu-fac-filter" style="width:auto;padding:8px 14px;font-size:13px;"
+1841: <!-- Search Bar -->
+1876: <select id="cal-fac-filter" style="width:auto;padding:8px 14px;font-size:13px;" onchange="loadCalendar()">
+1894: <div class="legend-dot" style="background:rgba(42,95,200,0.25)"></div>Partially Booked
+1914: <th>Booked</th>
+2108: let isLoadingAvailableSlots = false; // guard against recursive re-render
+2153: { slot_id: 1, faculty_id: 1, faculty_name: 'Dr. Ananya Sharma', faculty_dept: 'Computer Science', designation: 'Professor', avatar_color: '#5b8cff', day_of_week: 'Monday', start_time: '09:00:00', end_time: '10:00:00', capacity: 5, is_active: 1, booked_count: 3, seats_available: 2, demand_pct: 60, booked_sub_slots: '09:00:00,09:12:00,09:24:00' },
+2154: { slot_id: 2, faculty_id: 1, faculty_name: 'Dr. Ananya Sharma', faculty_dept: 'Computer Science', designation: 'Professor', avatar_color: '#5b8cff', day_of_week: 'Wednesday', start_time: '14:00:00', end_time: '15:00:00', capacity: 4, is_active: 1, booked_count: 1, seats_available: 3, demand_pct: 25, booked_sub_slots: '14:00:00' },
+2155: { slot_id: 3, faculty_id: 1, faculty_name: 'Dr. Ananya Sharma', faculty_dept: 'Computer Science', designation: 'Professor', avatar_color: '#5b8cff', day_of_week: 'Friday', start_time: '11:00:00', end_time: '12:00:00', capacity: 6, is_active: 1, booked_count: 1, seats_available: 5, demand_pct: 16.7, booked_sub_slots: '11:00:00' },
+2156: { slot_id: 4, faculty_id: 2, faculty_name: 'Prof. Rajesh Verma', faculty_dept: 'Mathematics', designation: 'Assoc. Professor', avatar_color: '#7c5cfc', day_of_week: 'Tuesday', start_time: '10:00:00', end_time: '11:00:00', capacity: 6, is_active: 1, booked_count: 2, seats_available: 4, demand_pct: 33.3, booked_sub_slots: '10:00:00,10:10:00' },
+2157: { slot_id: 5, faculty_id: 2, faculty_name: 'Prof. Rajesh Verma', faculty_dept: 'Mathematics', designation: 'Assoc. Professor', avatar_color: '#7c5cfc', day_of_week: 'Thursday', start_time: '15:00:00', end_time: '16:00:00', capacity: 3, is_active: 1, booked_count: 1, seats_available: 2, demand_pct: 33.3, booked_sub_slots: '15:00:00' },
+2158: { slot_id: 6, faculty_id: 3, faculty_name: 'Dr. Priya Nair', faculty_dept: 'Electrical Engg.', designation: 'Asst. Professor', avatar_color: '#3ecf8e', day_of_week: 'Monday', start_time: '13:00:00', end_time: '14:00:00', capacity: 5, is_active: 1, booked_count: 1, seats_available: 4, demand_pct: 20, booked_sub_slots: '13:00:00' },
+2159: { slot_id: 7, faculty_id: 3, faculty_name: 'Dr. Priya Nair', faculty_dept: 'Electrical Engg.', designation: 'Asst. Professor', avatar_color: '#3ecf8e', day_of_week: 'Friday', start_time: '10:00:00', end_time: '11:00:00', capacity: 4, is_active: 1, booked_count: 1, seats_available: 3, demand_pct: 25, booked_sub_slots: '10:00:00' },
+2160: { slot_id: 8, faculty_id: 4, faculty_name: 'Prof. Arjun Mehta', faculty_dept: 'Computer Science', designation: 'Professor', avatar_color: '#c8862a', day_of_week: 'Wednesday', start_time: '11:00:00', end_time: '12:30:00', capacity: 8, is_active: 1, booked_count: 3, seats_available: 5, demand_pct: 37.5, booked_sub_slots: '11:00:00,11:11:00,11:22:00' },
+2161: { slot_id: 9, faculty_id: 4, faculty_name: 'Prof. Arjun Mehta', faculty_dept: 'Computer Science', designation: 'Professor', avatar_color: '#c8862a', day_of_week: 'Friday', start_time: '14:00:00', end_time: '15:00:00', capacity: 6, is_active: 1, booked_count: 1, seats_available: 5, demand_pct: 16.7, booked_sub_slots: '14:00:00' },
+2162: { slot_id: 10, faculty_id: 5, faculty_name: 'Dr. Kavitha Iyer', faculty_dept: 'Mechanical Engg.', designation: 'Asst. Professor', avatar_color: '#c04040', day_of_week: 'Tuesday', start_time: '09:00:00', end_time: '10:00:00', capacity: 4, is_active: 1, booked_count: 1, seats_available: 3, demand_pct: 25, booked_sub_slots: '09:00:00' },
+2163: { slot_id: 11, faculty_id: 5, faculty_name: 'Dr. Kavitha Iyer', faculty_dept: 'Mechanical Engg.', designation: 'Asst. Professor', avatar_color: '#c04040', day_of_week: 'Thursday', start_time: '14:00:00', end_time: '15:30:00', capacity: 5, is_active: 1, booked_count: 1, seats_available: 4, demand_pct: 20, booked_sub_slots: '14:00:00' },
+2164: { slot_id: 12, faculty_id: 6, faculty_name: 'Prof. Suresh Pillai', faculty_dept: 'Physics', designation: 'Professor', avatar_color: '#00c9a7', day_of_week: 'Monday', start_time: '15:00:00', end_time: '16:00:00', capacity: 7, is_active: 1, booked_count: 2, seats_available: 5, demand_pct: 28.6, booked_sub_slots: '15:00:00,15:08:00' },
+2165: { slot_id: 13, faculty_id: 6, faculty_name: 'Prof. Suresh Pillai', faculty_dept: 'Physics', designation: 'Professor', avatar_color: '#00c9a7', day_of_week: 'Wednesday', start_time: '09:00:00', end_time: '10:00:00', capacity: 5, is_active: 1, booked_count: 0, seats_available: 5, demand_pct: 0, booked_sub_slots: '' },
+2168: { booking_id: 1, slot_id: 1, student_id: 1, student_name: 'Rohan Kapoor', roll_no: 'CS22B001', student_dept: 'Computer Science', student_color: '#5b8cff', faculty_name: 'Dr. Ananya Sharma', faculty_dept: 'Computer Science', day_of_week: 'Monday', sub_start_time: '09:00:00', reason: 'Doubt in DSA assignment — segment trees', status: 'confirmed', booked_on: '2025-01-13 10:00:00' },
+2169: { booking_id: 2, slot_id: 1, student_id: 2, student_name: 'Sneha Iyer', roll_no: 'CS22B002', student_dept: 'Computer Science', student_color: '#7c5cfc', faculty_name: 'Dr. Ananya Sharma', faculty_dept: 'Computer Science', day_of_week: 'Monday', sub_start_time: '09:12:00', reason: 'Project group discussion — topic selection', status: 'confirmed', booked_on: '2025-01-13 11:00:00' },
+2170: { booking_id: 3, slot_id: 1, student_id: 3, student_name: 'Amit Patel', roll_no: 'MA22B003', student_dept: 'Mathematics', student_color: '#3ecf8e', faculty_name: 'Dr. Ananya Sharma', faculty_dept: 'Computer Science', day_of_week: 'Monday', sub_start_time: '09:24:00', reason: 'CGPA query and course switching advice', status: 'confirmed', booked_on: '2025-01-13 12:00:00' },
+2171: { booking_id: 4, slot_id: 2, student_id: 5, student_name: 'Karan Singh', roll_no: 'CS22B005', student_dept: 'Computer Science', student_color: '#c04040', faculty_name: 'Dr. Ananya Sharma', faculty_dept: 'Computer Science', day_of_week: 'Wednesday', sub_start_time: '14:00:00', reason: 'Research internship letter request', status: 'confirmed', booked_on: '2025-01-15 09:00:00' },
+2172: { booking_id: 5, slot_id: 3, student_id: 4, student_name: 'Divya Reddy', roll_no: 'EE22B004', student_dept: 'Electrical Engg.', student_color: '#c8862a', faculty_name: 'Dr. Ananya Sharma', faculty_dept: 'Computer Science', day_of_week: 'Friday', sub_start_time: '11:00:00', reason: 'Exam syllabus clarification for Unit 3', status: 'confirmed', booked_on: '2025-01-17 08:00:00' },
+2173: { booking_id: 6, slot_id: 4, student_id: 1, student_name: 'Rohan Kapoor', roll_no: 'CS22B001', student_dept: 'Computer Science', student_color: '#5b8cff', faculty_name: 'Prof. Rajesh Verma', faculty_dept: 'Mathematics', day_of_week: 'Tuesday', sub_start_time: '10:00:00', reason: 'Calculus doubt — Taylor series proof', status: 'confirmed', booked_on: '2025-01-14 09:00:00' },
+2174: { booking_id: 7, slot_id: 4, student_id: 6, student_name: 'Meera Krishnan', roll_no: 'PH22B006', student_dept: 'Physics', student_color: '#00c9a7', faculty_name: 'Prof. Rajesh Verma', faculty_dept: 'Mathematics', day_of_week: 'Tuesday', sub_start_time: '10:10:00', reason: 'Assignment extension request', status: 'confirmed', booked_on: '2025-01-14 10:00:00' },
+2175: { booking_id: 8, slot_id: 5, student_id: 3, student_name: 'Amit Patel', roll_no: 'MA22B003', student_dept: 'Mathematics', student_color: '#3ecf8e', faculty_name: 'Prof. Rajesh Verma', faculty_dept: 'Mathematics', day_of_week: 'Thursday', sub_start_time: '15:00:00', reason: 'Course advice for next semester electives', status: 'pending', booked_on: '2025-01-16 14:00:00' },
+2176: { booking_id: 9, slot_id: 6, student_id: 4, student_name: 'Divya Reddy', roll_no: 'EE22B004', student_dept: 'Electrical Engg.', student_color: '#c8862a', faculty_name: 'Dr. Priya Nair', faculty_dept: 'Electrical Engg.', day_of_week: 'Monday', sub_start_time: '13:00:00', reason: 'Internship NOC letter needed urgently', status: 'confirmed', booked_on: '2025-01-13 13:00:00' },
+2177: { booking_id: 10, slot_id: 7, student_id: 7, student_name: 'Aditya Rao', roll_no: 'ME22B007', student_dept: 'Mechanical Engg.', student_color: '#5b8cff', faculty_name: 'Dr. Priya Nair', faculty_dept: 'Electrical Engg.', day_of_week: 'Friday', sub_start_time: '10:00:00', reason: 'Lab record verification and sign-off', status: 'confirmed', booked_on: '2025-01-17 09:00:00' },
+2178: { booking_id: 11, slot_id: 8, student_id: 2, student_name: 'Sneha Iyer', roll_no: 'CS22B002', student_dept: 'Computer Science', student_color: '#7c5cfc', faculty_name: 'Prof. Arjun Mehta', faculty_dept: 'Computer Science', day_of_week: 'Wednesday', sub_start_time: '11:00:00', reason: 'Minor project review and feedback', status: 'confirmed', booked_on: '2025-01-15 10:00:00' },
+2179: { booking_id: 12, slot_id: 8, student_id: 5, student_name: 'Karan Singh', roll_no: 'CS22B005', student_dept: 'Computer Science', student_color: '#c04040', faculty_name: 'Prof. Arjun Mehta', faculty_dept: 'Computer Science', day_of_week: 'Wednesday', sub_start_time: '11:11:00', reason: 'Machine learning project proposal', status: 'confirmed', booked_on: '2025-01-15 11:00:00' },
+2180: { booking_id: 13, slot_id: 8, student_id: 1, student_name: 'Rohan Kapoor', roll_no: 'CS22B001', student_dept: 'Computer Science', student_color: '#5b8cff', faculty_name: 'Prof. Arjun Mehta', faculty_dept: 'Computer Science', day_of_week: 'Wednesday', sub_start_time: '11:22:00', reason: 'Thesis topic discussion', status: 'confirmed', booked_on: '2025-01-15 12:00:00' },
+2181: { booking_id: 14, slot_id: 9, student_id: 7, student_name: 'Aditya Rao', roll_no: 'ME22B007', student_dept: 'Mechanical Engg.', student_color: '#5b8cff', faculty_name: 'Prof. Arjun Mehta', faculty_dept: 'Computer Science', day_of_week: 'Friday', sub_start_time: '14:00:00', reason: 'Viva preparation doubts', status: 'confirmed', booked_on: '2025-01-17 13:00:00' },
+2182: { booking_id: 15, slot_id: 12, student_id: 6, student_name: 'Meera Krishnan', roll_no: 'PH22B006', student_dept: 'Physics', student_color: '#00c9a7', faculty_name: 'Prof. Suresh Pillai', faculty_dept: 'Physics', day_of_week: 'Monday', sub_start_time: '15:00:00', reason: 'Quantum mechanics doubt — Unit 2', status: 'confirmed', booked_on: '2025-01-13 14:00:00' },
+2183: { booking_id: 16, slot_id: 12, student_id: 8, student_name: 'Priya Menon', roll_no: 'MA22B008', student_dept: 'Mathematics', student_color: '#7c5cfc', faculty_name: 'Prof. Suresh Pillai', faculty_dept: 'Physics', day_of_week: 'Monday', sub_start_time: '15:08:00', reason: 'Lab experiment clarification', status: 'confirmed', booked_on: '2025-01-13 15:00:00' },
+2241: const totalCap = sl.reduce((a, s) => a + s.capacity, 0);
+2273: return { ...b, capacity: s ? s.capacity : 1, start_time: s ? s.start_time : '00:00:00', end_time: s ? s.end_time : '00:00:00' };
+2288: return sl.sort((a, b) => b.booked_count - a.booked_count).slice(0, 10)
+2289: .map(s => ({ ...s, total_bookings: s.booked_count }));
+2378: const ns = { slot_id: MOCK.nextSlotId++, faculty_id: +body.faculty_id, faculty_name: fac.name, faculty_dept: fac.dept, designation: fac.designation, avatar_color: fac.avatar_color, day_of_week: body.day_of_week, start_time: body.start_time + ':00', end_time: body.end_time + ':00', capacity: +body.capacity, is_active: 1, booked_count: 0, seats_available: +body.capacity, demand_pct: 0 };
+2387: if (slot.booked_count >= slot.capacity) throw new Error('Slot is at full capacity.');
+2391: if (subTaken) throw new Error('That specific time slot has already been booked (or is pending approval).');
+2394: if (dup) throw new Error('You have already booked this slot.');
+2397: const nb = { booking_id: MOCK.nextBid++, slot_id: +body.slot_id, student_id: +body.student_id, student_name: stu.name, roll_no: stu.roll_no, student_dept: stu.dept, student_color: stu.avatar_color, faculty_name: fac.name, faculty_dept: fac.dept, day_of_week: slot.day_of_week, start_time: slot.start_time, end_time: slot.end_time, capacity: slot.capacity, sub_start_time: body.sub_start_time, reason: body.reason, status: 'pending', booked_on: new Date().toISOString().slice(0, 19).replace('T', ' ') };
+2399: slot.booked_count++; slot.seats_available--; slot.demand_pct = +(slot.booked_count / slot.capacity * 100).toFixed(1);
+2400: slot.booked_sub_slots = slot.booked_sub_slots ? slot.booked_sub_slots + ',' + body.sub_start_time : body.sub_start_time;
+2436: if (slot) { slot.booked_count--; slot.seats_available++; slot.demand_pct = +(slot.booked_count / slot.capacity * 100).toFixed(1); }
+2483: document.getElementById('btn-login').innerHTML = '<div class="spin" style="width:14px;height:14px;border-width:2px;margin-bottom:0px;"></div> <span style="margin-left:8px;">Logging in...</span>';
+2512: document.getElementById('btn-setup').innerHTML = '<div class="spin" style="width:14px;height:14px;border-width:2px;margin-bottom:0px;"></div> <span style="margin-left:8px;">Saving...</span>';
+2633: // Close sidebar on mobile after navigation
+2634: closeSidebar();
+2702: el.innerHTML = slots.map(s => renderSlotCard(s, true)).join('');
+2706: function renderSlotCard(s, isFaculty = false) {
+2708: const full = s.booked_count >= s.capacity;
+2709: const isBookedByMe = window.myBookings && window.myBookings.some(b => b.slot_id === s.slot_id && b.status !== 'cancelled');
+2711: const bCls = isBookedByMe ? 'b-teal' : full ? 'b-rose' : pct >= 60 ? 'b-amber' : 'b-teal';
+2712: const bLbl = isBookedByMe ? 'Booked by You' : full ? 'Full' : pct >= 60 ? 'Filling' : 'Open';
+2718: <div class="slot-bar">
+2719: <div class="prog"><div class="prog-fill ${pcls}" style="width:${pct}%"></div></div>
+2720: <div class="slot-bar-lbl">${s.booked_count}/${s.capacity}</div>
+2756: <div class="avatar" style="width:30px;height:30px;border-radius:8px;font-size:10px;background:${b.student_color || '#999'}">${initials(b.student_name)}</div>
+2762: <td style="max-width:180px;font-size:12px;color:var(--ink3);">${b.reason || '—'}</td>
+2793: capacity: document.getElementById('as-cap').value,
+2862: capacity: cap
+2894: el.innerHTML = slots.map(s => renderSlotCard(s, false)).join('');
+2932: loadAvailableSlots(); // re-render browse slots to show 'Booked by You' (guarded)
+2940: <div style="font-size:11px;color:var(--ink3);margin-top:4px;">📝 ${b.reason} &nbsp;·&nbsp; ${b.booked_on.slice(0, 10)}</div>
+2967: const cap = b.capacity || 1;
+2973: function generateSubSlots(startTime, endTime, capacity, bookedSubSlotsStr) {
+2979: const interval = duration / capacity;
+2981: const booked = (bookedSubSlotsStr || '').split(',');
+2984: for (let i = 0; i < capacity; i++) {
+2987: slices.push({ time: subStart, isBooked: booked.includes(subStart) });
+2993: if (el.classList.contains('booked')) return;
+3008: <div class="avatar" style="background:${slot.avatar_color || '#0f0d0b'};width:44px;height:44px;border-radius:12px;font-size:15px;">${initials(slot.faculty_name)}</div>
+3016: const slices = generateSubSlots(slot.start_time, slot.end_time, slot.capacity, slot.booked_sub_slots);
+3019: if (s.isBooked) {
+3020: sliceHtml += `<div class="slice-chip booked" title="Booked">${s.time.slice(0, 5)}</div>`;
+3048: // ensure capacity is filled by lookup if omitted by the live API DB
+3049: if (!b.capacity) {
+3051: b.capacity = matchingSlot ? matchingSlot.capacity : 1;
+3083: const allFull = daySlots.every(s => s.booked_count >= s.capacity);
+3086: const full = s.booked_count >= s.capacity;
+3087: const partial = s.booked_count > 0 && !full;
+3088: html += `<div class="cal-chip ${full ? 'full' : partial ? 'partial' : ''}" title="${s.faculty_name}: ${s.booked_count}/${s.capacity}">
+3089: <span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:68px;">${s.faculty_name.split(' ').pop()}</span>
+3090: <span>${s.booked_count}/${s.capacity}</span>
+3110: <div class="avatar" style="width:28px;height:28px;border-radius:7px;font-size:10px;background:${r.avatar_color || '#999'}">${initials(r.faculty_name)}</div>
+3116: <td>${r.capacity}</td>
+3117: <td><strong>${r.booked_count || r.total_bookings}</strong></td>
+3120: <div class="prog" style="width:80px;"><div class="prog-fill ${r.demand_pct >= 100 ? 'full' : r.demand_pct >= 60 ? 'warn' : 'ok'}" style="width:${Math.min(r.demand_pct || 0, 100)}%"></div></div>
+3186: <td class="mono" style="font-size:11px;">${r.booked_count || r.total_bookings}/${r.capacity}</td>
+3311: //  SIDEBAR TOGGLE (MOBILE)
+3313: function toggleSidebar() {
+3314: const sb = document.getElementById('sidebar');
+3315: const ov = document.getElementById('sidebar-overlay');
+3319: function closeSidebar() {
+3320: document.getElementById('sidebar').classList.remove('open');
+3321: document.getElementById('sidebar-overlay').classList.remove('show');
+3375: btn.innerHTML = '<div class="spin" style="width:12px;height:12px;border-width:2px;margin-bottom:0px;"></div> Summarizing...';
+3402: btn.innerHTML = '<div class="spin" style="width:12px;height:12px;border-width:2px;margin-bottom:0px;"></div> Thinking...';

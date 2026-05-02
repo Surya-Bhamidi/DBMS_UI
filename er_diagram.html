@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Office Hours - ER Diagram</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 10px;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+    }
+
+    svg {
+      width: 100%;
+      max-width: 1400px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <svg viewBox="0 0 1400 500" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- ══════════════════════════════════════
+       FACULTY  cx=110 cy=250
+       ══════════════════════════════════════ -->
+    <rect x="55" y="236" width="110" height="34" rx="4" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="110" y="257" text-anchor="middle" font-size="12" font-weight="500" fill="black"
+      font-family="sans-serif">Faculty</text>
+
+    <!-- faculty_id PK -->
+    <ellipse cx="30" cy="135" rx="46" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="30" y="139" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif"
+      text-decoration="underline">faculty_id</text>
+    <line x1="62" y1="149" x2="75" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- name -->
+    <ellipse cx="110" cy="115" rx="30" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="110" y="119" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">name</text>
+    <line x1="110" y1="131" x2="110" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- dept -->
+    <ellipse cx="40" cy="195" rx="28" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="40" y="199" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">dept</text>
+    <line x1="60" y1="200" x2="72" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- email -->
+    <ellipse cx="175" cy="165" rx="30" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="175" y="169" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">email</text>
+    <line x1="163" y1="178" x2="148" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- phone -->
+    <ellipse cx="40" cy="330" rx="30" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="40" y="334" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">phone</text>
+    <line x1="62" y1="323" x2="74" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- designation -->
+    <ellipse cx="175" cy="330" rx="44" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="175" y="334" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">designation</text>
+    <line x1="150" y1="323" x2="142" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- ══════════════════════════════════════
+       DEFINES  cx=255 cy=253
+       ══════════════════════════════════════ -->
+    <line x1="165" y1="253" x2="217" y2="253" stroke="black" stroke-width="1.5" stroke-dasharray="5 3" />
+    <text x="205" y="247" font-size="10" fill="black" font-family="sans-serif">1</text>
+    <polygon points="217,253 255,235 293,253 255,271" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="255" y="257" text-anchor="middle" font-size="11" font-weight="500" fill="black"
+      font-family="sans-serif">Defines</text>
+    <line x1="293" y1="253" x2="345" y2="253" stroke="black" stroke-width="1.5" />
+    <text x="302" y="247" font-size="10" fill="black" font-family="sans-serif">M</text>
+
+    <!-- ══════════════════════════════════════
+       SLOT  cx=410 cy=253
+       ══════════════════════════════════════ -->
+    <rect x="345" y="236" width="100" height="34" rx="4" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="395" y="257" text-anchor="middle" font-size="12" font-weight="500" fill="black"
+      font-family="sans-serif">Slot</text>
+
+    <!-- slot_id PK -->
+    <ellipse cx="320" cy="135" rx="36" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="320" y="139" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif"
+      text-decoration="underline">slot_id</text>
+    <line x1="335" y1="150" x2="360" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- day_of_week -->
+    <ellipse cx="395" cy="115" rx="46" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="395" y="119" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">day_of_week</text>
+    <line x1="395" y1="131" x2="395" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- start_time -->
+    <ellipse cx="475" cy="140" rx="40" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="475" y="144" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">start_time</text>
+    <line x1="460" y1="154" x2="432" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- end_time -->
+    <ellipse cx="320" cy="370" rx="38" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="320" y="374" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">end_time</text>
+    <line x1="336" y1="357" x2="362" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- capacity -->
+    <ellipse cx="395" cy="385" rx="38" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="395" y="389" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">capacity</text>
+    <line x1="395" y1="370" x2="395" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- is_active -->
+    <ellipse cx="472" cy="370" rx="37" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="472" y="374" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">is_active</text>
+    <line x1="458" y1="357" x2="430" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- ══════════════════════════════════════
+       BOOKED IN  cx=570 cy=253
+       ══════════════════════════════════════ -->
+    <line x1="445" y1="253" x2="528" y2="253" stroke="black" stroke-width="1.5" stroke-dasharray="5 3" />
+    <text x="516" y="247" font-size="10" fill="black" font-family="sans-serif">1</text>
+    <polygon points="528,253 570,233 612,253 570,273" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="570" y="257" text-anchor="middle" font-size="11" font-weight="500" fill="black"
+      font-family="sans-serif">Booked In</text>
+    <line x1="612" y1="253" x2="665" y2="253" stroke="black" stroke-width="1.5" />
+    <text x="620" y="247" font-size="10" fill="black" font-family="sans-serif">M</text>
+
+    <!-- ══════════════════════════════════════
+       BOOKING  cx=735 cy=253
+       ══════════════════════════════════════ -->
+    <rect x="665" y="236" width="120" height="34" rx="4" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="725" y="257" text-anchor="middle" font-size="12" font-weight="500" fill="black"
+      font-family="sans-serif">Booking</text>
+
+    <!-- booking_id PK -->
+    <ellipse cx="645" cy="135" rx="46" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="645" y="139" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif"
+      text-decoration="underline">booking_id</text>
+    <line x1="668" y1="150" x2="686" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- booked_on -->
+    <ellipse cx="730" cy="115" rx="42" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="730" y="119" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">booked_on</text>
+    <line x1="730" y1="131" x2="727" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- status -->
+    <ellipse cx="820" cy="140" rx="32" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="820" y="144" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">status</text>
+    <line x1="806" y1="154" x2="778" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- reason -->
+    <ellipse cx="645" cy="375" rx="34" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="645" y="379" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">reason</text>
+    <line x1="659" y1="362" x2="681" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- slot_id FK -->
+    <ellipse cx="730" cy="385" rx="36" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="730" y="389" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif"
+      text-decoration="underline">slot_id</text>
+    <line x1="730" y1="370" x2="728" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- student_id FK -->
+    <ellipse cx="820" cy="375" rx="46" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="820" y="379" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif"
+      text-decoration="underline">student_id</text>
+    <line x1="806" y1="362" x2="776" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- ══════════════════════════════════════
+       MAKES  cx=930 cy=253
+       ══════════════════════════════════════ -->
+    <line x1="785" y1="253" x2="888" y2="253" stroke="black" stroke-width="1.5" />
+    <text x="796" y="247" font-size="10" fill="black" font-family="sans-serif">M</text>
+    <polygon points="888,253 930,233 972,253 930,273" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="930" y="257" text-anchor="middle" font-size="11" font-weight="500" fill="black"
+      font-family="sans-serif">Makes</text>
+    <line x1="972" y1="253" x2="1025" y2="253" stroke="black" stroke-width="1.5" stroke-dasharray="5 3" />
+    <text x="980" y="247" font-size="10" fill="black" font-family="sans-serif">1</text>
+
+    <!-- ══════════════════════════════════════
+       STUDENT  cx=1090 cy=253
+       ══════════════════════════════════════ -->
+    <rect x="1025" y="236" width="120" height="34" rx="4" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="1085" y="257" text-anchor="middle" font-size="12" font-weight="500" fill="black"
+      font-family="sans-serif">Student</text>
+
+    <!-- student_id PK -->
+    <ellipse cx="1000" cy="135" rx="48" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="1000" y="139" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif"
+      text-decoration="underline">student_id</text>
+    <line x1="1020" y1="150" x2="1042" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- name -->
+    <ellipse cx="1085" cy="115" rx="30" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="1085" y="119" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">name</text>
+    <line x1="1085" y1="131" x2="1083" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- dept -->
+    <ellipse cx="1175" cy="135" rx="28" ry="16" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="1175" y="139" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">dept</text>
+    <line x1="1158" y1="148" x2="1130" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- email -->
+    <ellipse cx="1255" cy="170" rx="30" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="1255" y="174" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">email</text>
+    <line x1="1238" y1="180" x2="1143" y2="236" stroke="gray" stroke-width="1" />
+
+    <!-- phone -->
+    <ellipse cx="1255" cy="340" rx="30" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="1255" y="344" text-anchor="middle" font-size="10" fill="black" font-family="sans-serif">phone</text>
+    <line x1="1238" y1="332" x2="1143" y2="270" stroke="gray" stroke-width="1" />
+
+    <!-- year_of_study -->
+    <ellipse cx="1085" cy="375" rx="50" ry="15" fill="white" stroke="black" stroke-width="1.5" />
+    <text x="1085" y="379" text-anchor="middle" font-size="10" fill="black"
+      font-family="sans-serif">year_of_study</text>
+    <line x1="1085" y1="360" x2="1083" y2="270" stroke="gray" stroke-width="1" />
+
+  </svg>
+
+</body>
+
+</html>
